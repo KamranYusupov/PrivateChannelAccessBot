@@ -24,7 +24,6 @@ def get_reply_keyboard(
 
 
 def get_base_reply_keyboard() -> ReplyKeyboardMarkup:
-    buttons = ('📱 Моя подписка', )
-    buttons += tuple(label for label in ProductType.labels)
+    buttons = ('📱 Моя подписка', '🔐 Доступ в приватку')
 
     return get_reply_keyboard(buttons)
