@@ -22,8 +22,7 @@ def get_product_text(
 
 
 subscription_info_text_template = (
-    '📱 Подписка действительна до <b>{expires_at}</b> '
-    'включительно ({expires_in_days} дней).'
+    '📱 Подписка действительна до <b>{expires_at}</b> включительно.'
 )
 def get_subscription_info_text(
         expires_in_days: int,
@@ -33,5 +32,4 @@ def get_subscription_info_text(
     expires_at_str = expires_at.strftime('%d.%m.%Y')
     return subscription_info_text_template.format(
         expires_at=expires_at_str,
-        expires_in_days=expires_in_days,
     )
