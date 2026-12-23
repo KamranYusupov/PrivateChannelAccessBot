@@ -125,8 +125,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 REDIS_HOST = os.getenv('REDIS_HOST', 'redis')
 REDIS_PORT = os.getenv('REDIS_PORT', 6379)
 REDIS_URL = f'redis://{REDIS_HOST}:{REDIS_PORT}'
-REDIS_BROKER_DB = int(os.getenv('REDIS_DB_RATE_LIMIT', 0))
-REDIS_RESULT_BACKEND_DB = int(os.getenv('REDIS_DB_RATE_LIMIT', 1))
+REDIS_BROKER_DB = int(os.getenv('REDIS_BROKER_DB', 0))
+REDIS_RESULT_BACKEND_DB = int(os.getenv('REDIS_RESULT_BACKEND_DB', 1))
 REDIS_RATE_LIMIT_DB = int(os.getenv('REDIS_DB_RATE_LIMIT', 2))
 
 CELERY_BROKER_URL = f'{REDIS_URL}/{REDIS_BROKER_DB}'
@@ -142,6 +142,7 @@ CELERY_ONCE = {
         'default_timeout': 60 * 15,
     }
 }
+CELERY_TASK_IGNORE_RESULT = True
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_ENABLE_UTC = False
 

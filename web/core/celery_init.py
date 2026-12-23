@@ -15,13 +15,6 @@ app.conf.update(
 )
 
 app.autodiscover_tasks()
-app.conf.ONCE = {
-    'backend': 'celery_once.backends.Redis',
-    'settings': {
-        'url': 'redis://localhost:6379/0',
-        'default_timeout': 60
-    }
-}
 
 app.conf.beat_schedule = {
     'send-db-backup': {

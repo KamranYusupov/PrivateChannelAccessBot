@@ -27,7 +27,7 @@ from web.core.redis_init import telegram_api_task_rate_limit
 @shared_task(
     bind=True,
     base=QueueOnce,
-    once={'keys': [], 'unlock_before_retry': True}
+    once={'keys': [], 'unlock_before_retry': True},
 )
 def deactivate_subscriptions_task(
         self: Task,
@@ -46,7 +46,7 @@ def deactivate_subscriptions_task(
 
 @shared_task(
     base=QueueOnce,
-    once={'keys': [], 'unlock_before_retry': True}
+    once={'keys': [], 'unlock_before_retry': True},
 )
 def mass_kick_telegram_users_from_channel_with_inactive_subscription_task():
     telegram_users_with_inactive_subscription = (
@@ -81,7 +81,7 @@ def mass_kick_telegram_users_from_channel_with_inactive_subscription_task():
     bind=True,
     max_retries=1000,
     base=QueueOnce,
-    once={'keys': ['telegram_id'], 'unlock_before_retry': False}
+    once={'keys': ['telegram_id'], 'unlock_before_retry': False},
 )
 @telegram_api_task_rate_limit()
 def kick_telegram_user_from_channel(
@@ -148,7 +148,7 @@ def kick_telegram_user_from_channel(
     bind=True,
     max_retries=5,
     base=QueueOnce,
-    once={'keys': [], 'unlock_before_retry': True}
+    once={'keys': [], 'unlock_before_retry': True},
 )
 def mass_mailing_expires_tomorrow_subscription_task(
         self: Task,
